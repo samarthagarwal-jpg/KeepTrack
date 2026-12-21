@@ -31,6 +31,19 @@ const taskDueDate = document.getElementById("taskDueDate");
 
 const taskList = document.getElementById("taskList");
 
+// Phase 3 DOM elements
+
+const taskSearch = document.getElementById("taskSearch");
+const statusFilter = document.getElementById("statusFilter");
+const priorityFilter = document.getElementById("priorityFilter");
+const sortTasks = document.getElementById("sortTasks");
+
+const upcomingTasks = document.getElementById("upcomingTasks");
+const taskCount = document.getElementById("taskCount");
+const taskSectionTitle = document.getElementById("taskSectionTitle");
+
+let activeQuickFilter = "all";
+
 
 /* ==========================================
    2. APPLICATION DATA
@@ -316,49 +329,102 @@ taskForm.addEventListener("submit", (event) => {
 
 function renderTasks() {
 
-    // Clear previous task cards
+    const taskList = document.getElementById("taskList");
 
-    taskList.replaceChildren();
+    // Get search input
+    const searchText = taskSearch.value.toLowerCase().trim();
 
+    // Get selected filters
+    const status = statusFilter.value;
+    const priority = priorityFilter.value;
+    const sorting = sortTasks.value;
 
-    // Show empty message when no tasks exist
+    // Filter tasks
+    let filteredTasks = tasks.filter(task => {
 
-    if (tasks.length === 0) {
+        const matchesSearch =
+            task.title.toLowerCase().includes(searchText) ||
+            (task.description || "").toLowerCase().includes(searchText);
 
-        const emptyState = document.createElement("div");
-        emptyState.className = "empty-state";
+        const matchesStatus =
+            status === "all" ||
+            (status === "pending" && !task.completed) ||
+            (status === "completed" && task.completed);
 
-        const icon = document.createElement("i");
-        icon.className = "fa-solid fa-clipboard-list";
+        const matchesPriority =
+            priority === "all" ||
+            task.priority === priority;
 
-        const heading = document.createElement("h3");
-        heading.textContent = "No tasks yet!";
+        const matchesQuickFilter =
+            activeQuickFilter === "all" ||
+            (activeQuickFilter === "pending" && !task.completed) ||
+            (activeQuickFilter === "completed" && task.completed) ||
+            (activeQuickFilter === "high" && task.priority === "high");
 
-        const message = document.createElement("p");
-        message.textContent =
-            "Add your first task and start being productive.";
+        return matchesSearch &&
+               matchesStatus &&
+               matchesPriority &&
+               matchesQuickFilter;
+    });
 
-        emptyState.append(icon, heading, message);
+    // Sort tasks by due date
+    if (sorting === "earliest") {
 
-        taskList.appendChild(emptyState);
+        filteredTasks.sort((a, b) => {
+            if (!a.dueDate) return 1;
+            if (!b.dueDate) return -1;
 
-        return;
+            return new Date(a.dueDate) - new Date(b.dueDate);
+        });
+
+    } else if (sorting === "latest") {
+
+        filteredTasks.sort((a, b) => {
+            if (!a.dueDate) return 1;
+            if (!b.dueDate) return -1;
+
+            return new Date(b.dueDate) - new Date(a.dueDate);
+        });
 
     }
 
+    // Clear previous cards
+    taskList.innerHTML = "";
 
-    // Display tasks: pending first, completed last
+    // Update count
+    taskCount.textContent =
+        `${filteredTasks.length} ${filteredTasks.length === 1 ? "task" : "tasks"}`;
 
-    const sortedTasks = [...tasks].sort((a, b) => {
+    // Empty state
+    if (filteredTasks.length === 0) {
 
-        return Number(a.completed) - Number(b.completed);
+        taskList.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <h3>No tasks found</h3>
+                <p>Try changing your search or filters.</p>
+            </div>
+        `;
 
-    });
+        return;
+    }
 
-
-    sortedTasks.forEach(task => {
+    // Create task cards
+    filteredTasks.forEach(task => {
 
         const card = document.createElement("div");
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const dueDate = task.dueDate
+            ? new Date(task.dueDate + "T00:00:00")
+            : null;
+
+        const isOverdue =
+            dueDate &&
+            dueDate < today &&
+            !task.completed;
 
         card.className = "task-card";
 
@@ -366,142 +432,79 @@ function renderTasks() {
             card.classList.add("completed");
         }
 
-
-        // CHECKBOX
-
-        const checkButton = document.createElement("button");
-
-        checkButton.type = "button";
-        checkButton.className = "task-check";
-
-        checkButton.setAttribute(
-            "aria-label",
-            task.completed ? "Mark as incomplete" : "Complete task"
-        );
-
-        checkButton.setAttribute(
-            "aria-pressed",
-            String(task.completed)
-        );
-
-        if (task.completed) {
-            checkButton.classList.add("checked");
+        if (isOverdue) {
+            card.classList.add("overdue");
         }
 
-        const checkIcon = document.createElement("i");
+        const priorityClass =
+            ["high", "medium", "low"].includes(task.priority)
+                ? task.priority
+                : "low";
 
-        checkIcon.className = "fa-solid fa-check";
+        card.innerHTML = `
+            <div class="task-content">
 
-        checkButton.appendChild(checkIcon);
+                <button
+                    class="task-check"
+                    data-action="toggle"
+                    data-id="${task.id}"
+                    aria-label="Toggle task completion"
+                    aria-pressed="${task.completed}"
+                >
+                    ${task.completed ? "✓" : ""}
+                </button>
 
+                <div class="task-info">
 
-        // TASK CONTENT
+                    <h3>${escapeHTML(task.title)}</h3>
 
-        const content = document.createElement("div");
+                    <p>${escapeHTML(task.description || "")}</p>
 
-        content.className = "task-content";
+                    <span class="priority-badge ${priorityClass}">
+                        ${priorityClass.toUpperCase()}
+                    </span>
 
-        const heading = document.createElement("h3");
+                    ${
+                        task.dueDate
+                        ? `<div class="task-due-date">
+                            Due: ${formatTaskDate(task.dueDate)}
+                           </div>`
+                        : ""
+                    }
 
-        heading.textContent = task.title;
+                    ${
+                        isOverdue
+                        ? `<div class="overdue-label">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            Overdue
+                           </div>`
+                        : ""
+                    }
 
-        const description = document.createElement("p");
+                </div>
 
-        description.textContent =
-            task.description || "No description provided.";
+            </div>
 
-        content.append(heading, description);
+            <div class="task-actions">
 
+                <button
+                    data-action="edit"
+                    data-id="${task.id}"
+                    aria-label="Edit task"
+                >
+                    <i class="fa-solid fa-pen"></i>
+                </button>
 
-        // PRIORITY BADGE
+                <button
+                    data-action="delete"
+                    data-id="${task.id}"
+                    aria-label="Delete task"
+                >
+                    <i class="fa-solid fa-trash"></i>
+                </button>
 
-        const priorityBadge = document.createElement("span");
-
-        priorityBadge.className =
-            `priority ${task.priority}`;
-
-        priorityBadge.textContent =
-            task.priority.charAt(0).toUpperCase() +
-            task.priority.slice(1);
-
-
-        // DUE DATE
-
-        const time = document.createElement("span");
-
-        time.className = "task-time";
-
-        const timeIcon = document.createElement("i");
-
-        if (task.completed) {
-
-            timeIcon.className = "fa-solid fa-check-circle";
-            time.append(timeIcon, document.createTextNode(" Done"));
-
-        } else if (task.dueDate) {
-
-            timeIcon.className = "fa-regular fa-calendar";
-
-            const [year, month, day] = task.dueDate.split("-");
-
-            time.append(
-                timeIcon,
-                document.createTextNode(` ${day}/${month}/${year}`)
-            );
-
-        } else {
-
-            timeIcon.className = "fa-regular fa-clock";
-
-            time.append(
-                timeIcon,
-                document.createTextNode(" No deadline")
-            );
-
-        }
-
-
-        // EDIT AND DELETE BUTTONS
-
-        const actions = document.createElement("div");
-
-        actions.className = "task-actions";
-
-
-        const editButton = document.createElement("button");
-
-        editButton.type = "button";
-        editButton.className = "task-action-btn";
-        editButton.dataset.action = "edit";
-        editButton.setAttribute("aria-label", "Edit task");
-        editButton.innerHTML =
-            '<i class="fa-solid fa-pen"></i>';
-
-
-        const deleteButton = document.createElement("button");
-
-        deleteButton.type = "button";
-        deleteButton.className = "task-action-btn delete";
-        deleteButton.dataset.action = "delete";
-        deleteButton.setAttribute("aria-label", "Delete task");
-        deleteButton.innerHTML =
-            '<i class="fa-solid fa-trash"></i>';
-
-
-        actions.append(editButton, deleteButton);
-
-
-        // Add everything to card
-
-        card.dataset.id = task.id;
-
-        card.append(
-            checkButton,
-            content,
-            priorityBadge,
-            time,
-            actions
-        );
+            </div>
+        `;
 
         taskList.appendChild(card);
 
@@ -785,6 +788,146 @@ menuLinks.forEach(link => {
     });
 
 });
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[character];
+
+    });
+
+}
+
+
+function formatTaskDate(date) {
+
+    const formattedDate = new Date(date + "T00:00:00");
+
+    return formattedDate.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+
+}
+
+
+// Search tasks
+taskSearch.addEventListener("input", () => {
+    renderTasks();
+});
+
+
+// Status filter
+statusFilter.addEventListener("change", () => {
+    renderTasks();
+});
+
+
+// Priority filter
+priorityFilter.addEventListener("change", () => {
+    renderTasks();
+});
+
+
+// Sorting
+sortTasks.addEventListener("change", () => {
+    renderTasks();
+});
+
+
+// Quick filter tabs
+document.querySelectorAll(".filter-tab").forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+        document.querySelectorAll(".filter-tab").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        tab.classList.add("active");
+
+        activeQuickFilter = tab.dataset.filter;
+
+        renderTasks();
+
+    });
+
+});
+
+function renderUpcomingTasks() {
+
+    upcomingTasks.innerHTML = "";
+
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    const nextWeek = new Date(today);
+
+    nextWeek.setDate(today.getDate() + 7);
+
+    const upcoming = tasks.filter(task => {
+
+        if (!task.dueDate || task.completed) {
+            return false;
+        }
+
+        const dueDate = new Date(task.dueDate + "T00:00:00");
+
+        return dueDate >= today && dueDate <= nextWeek;
+
+    });
+
+    upcoming.sort((a, b) => {
+
+        return new Date(a.dueDate) - new Date(b.dueDate);
+
+    });
+
+    if (upcoming.length === 0) {
+
+        upcomingTasks.innerHTML = `
+            <p class="no-upcoming">
+                No upcoming deadlines. You're all caught up!
+            </p>
+        `;
+
+        return;
+
+    }
+
+    upcoming.forEach(task => {
+
+        const item = document.createElement("div");
+
+        item.className = "upcoming-item";
+
+        const title = document.createElement("strong");
+        title.textContent = task.title;
+
+        const date = document.createElement("span");
+
+        date.className = "upcoming-date";
+        date.textContent = formatTaskDate(task.dueDate);
+
+        item.append(title, date);
+
+        upcomingTasks.appendChild(item);
+
+    });
+
+}
+
 
 
 /* ==========================================
