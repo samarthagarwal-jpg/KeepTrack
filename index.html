@@ -335,6 +335,158 @@
     <!-- JavaScript will dynamically create task cards here -->
 
 </div>
+
+<!-- PHASE 4: CALENDAR -->
+
+<section class="phase4-section" id="calendarSection">
+
+    <div class="phase4-heading">
+        <div>
+            <h2>Task Calendar</h2>
+            <p>Manage your schedule month by month.</p>
+        </div>
+    </div>
+
+    <div class="calendar-container">
+
+        <div class="calendar-header">
+
+            <button id="prevMonth" class="calendar-nav">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <h3 id="calendarMonth">December 2026</h3>
+
+            <button id="nextMonth" class="calendar-nav">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+        <div class="calendar-weekdays">
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+            <div>Sun</div>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid">
+            <!-- JavaScript generates calendar dates here -->
+        </div>
+
+    </div>
+
+    <div class="selected-date-section">
+
+        <h3 id="selectedDateTitle">Tasks for selected date</h3>
+
+        <div id="selectedDateTasks" class="selected-date-tasks">
+            <!-- Selected date tasks appear here -->
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PHASE 4: PRODUCTIVITY ANALYTICS -->
+
+<section class="phase4-section" id="analyticsSection">
+
+    <div class="phase4-heading">
+        <div>
+            <h2>Productivity Analytics</h2>
+            <p>Understand your productivity and progress.</p>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+
+    <div class="analytics-cards">
+
+        <div class="analytics-card">
+            <span>Total Tasks</span>
+            <h2 id="analyticsTotal">0</h2>
+            <i class="fa-solid fa-list-check"></i>
+        </div>
+
+        <div class="analytics-card">
+            <span>Completed</span>
+            <h2 id="analyticsCompleted">0</h2>
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <div class="analytics-card">
+            <span>Pending</span>
+            <h2 id="analyticsPending">0</h2>
+            <i class="fa-solid fa-clock"></i>
+        </div>
+
+        <div class="analytics-card">
+            <span>Completion Rate</span>
+            <h2 id="analyticsRate">0%</h2>
+            <i class="fa-solid fa-chart-line"></i>
+        </div>
+
+    </div>
+
+
+    <!-- Overall Progress -->
+
+    <div class="analytics-panel">
+
+        <h3>Overall Progress</h3>
+
+        <div class="analytics-progress-track">
+            <div id="analyticsProgressBar"></div>
+        </div>
+
+        <p id="analyticsProgressText">0% completed</p>
+
+    </div>
+
+
+    <!-- Priority Distribution -->
+
+    <div class="analytics-panel">
+
+        <h3>Priority Distribution</h3>
+
+        <div class="priority-stat">
+            <span>High Priority</span>
+            <strong id="highPriorityCount">0</strong>
+        </div>
+
+        <div class="priority-stat">
+            <span>Medium Priority</span>
+            <strong id="mediumPriorityCount">0</strong>
+        </div>
+
+        <div class="priority-stat">
+            <span>Low Priority</span>
+            <strong id="lowPriorityCount">0</strong>
+        </div>
+
+    </div>
+
+
+    <!-- Weekly Activity -->
+
+    <div class="analytics-panel">
+
+        <h3>Weekly Productivity</h3>
+
+        <p>Tasks completed during the last 7 days</p>
+
+        <div id="weeklyChart" class="weekly-chart">
+            <!-- JavaScript generates chart bars here -->
+        </div>
+
+    </div>
+
+</section>
                 
 
             </div>

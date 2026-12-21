@@ -1444,3 +1444,350 @@ body.dark .theme-toggle span {
     }
 }
 
+
+
+/* =====================================
+   PHASE 4: CALENDAR AND ANALYTICS
+===================================== */
+
+.phase4-section {
+    margin: 35px 0;
+    animation: fadeUp 0.4s ease;
+}
+
+.phase4-heading {
+    margin-bottom: 20px;
+}
+
+.phase4-heading h2 {
+    color: var(--text-color, #222);
+    margin-bottom: 6px;
+}
+
+.phase4-heading p {
+    color: var(--text-secondary, #888);
+    margin: 0;
+}
+
+/* CALENDAR */
+
+.calendar-container,
+.selected-date-section,
+.analytics-panel {
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    background: var(--card-bg, rgba(255,255,255,0.75));
+    border: 1px solid var(--border-color, rgba(0,0,0,0.08));
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.calendar-header h3 {
+    color: var(--text-color, #222);
+    margin: 0;
+}
+
+.calendar-nav {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, #7565e8, #9b6bf2);
+    transition: transform 0.2s ease;
+}
+
+.calendar-nav:hover {
+    transform: scale(1.08);
+}
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 10px;
+}
+
+.calendar-weekdays div {
+    text-align: center;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-secondary, #888);
+}
+
+.calendar-day {
+    min-height: 78px;
+    padding: 9px 5px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color, #ddd);
+    background: transparent;
+    color: var(--text-color, #222);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    transition: 0.2s ease;
+}
+
+.calendar-day:hover {
+    background: rgba(130, 105, 235, 0.12);
+    transform: translateY(-2px);
+}
+
+.calendar-day.empty {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.calendar-day.today {
+    border: 2px solid #8067e8;
+}
+
+.calendar-day.selected {
+    background: rgba(130, 105, 235, 0.18);
+    border: 2px solid #8067e8;
+}
+
+.calendar-day-number {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.calendar-task-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8067e8;
+}
+
+.calendar-task-count {
+    font-size: 10px;
+    color: var(--text-secondary, #888);
+}
+
+/* SELECTED DATE TASKS */
+
+.selected-date-section h3 {
+    color: var(--text-color, #222);
+    margin-top: 0;
+}
+
+.selected-date-task {
+    padding: 13px;
+    margin-top: 10px;
+    border-radius: 10px;
+    background: rgba(130, 105, 235, 0.08);
+    border-left: 3px solid #8067e8;
+}
+
+.selected-date-task strong {
+    color: var(--text-color, #222);
+}
+
+.selected-date-task p {
+    color: var(--text-secondary, #888);
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+.no-date-tasks {
+    color: var(--text-secondary, #888);
+    padding: 15px 0;
+}
+
+/* ANALYTICS CARDS */
+
+.analytics-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.analytics-card {
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--card-bg, rgba(255,255,255,0.75));
+    border: 1px solid var(--border-color, rgba(0,0,0,0.08));
+}
+
+.analytics-card span {
+    color: var(--text-secondary, #888);
+    font-size: 13px;
+}
+
+.analytics-card h2 {
+    color: var(--text-color, #222);
+    font-size: 27px;
+    margin: 12px 0 0;
+}
+
+.analytics-card i {
+    position: absolute;
+    right: 18px;
+    top: 20px;
+    color: #8067e8;
+    font-size: 22px;
+}
+
+/* ANALYTICS PANELS */
+
+.analytics-panel h3 {
+    color: var(--text-color, #222);
+    margin-top: 0;
+}
+
+.analytics-panel p {
+    color: var(--text-secondary, #888);
+    font-size: 13px;
+}
+
+.analytics-progress-track {
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(130, 105, 235, 0.15);
+    margin: 18px 0 10px;
+}
+
+#analyticsProgressBar {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #7565e8, #b17cf4);
+    transition: width 0.5s ease;
+}
+
+.priority-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color, #ddd);
+    color: var(--text-color, #222);
+}
+
+.priority-stat:last-child {
+    border-bottom: none;
+}
+
+/* WEEKLY CHART */
+
+.weekly-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+    min-height: 190px;
+    padding-top: 20px;
+}
+
+.chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    height: 170px;
+    justify-content: flex-end;
+}
+
+.chart-bar-area {
+    height: 125px;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.chart-bar {
+    width: min(35px, 75%);
+    min-height: 3px;
+    border-radius: 8px 8px 3px 3px;
+    background: linear-gradient(180deg, #ad83f5, #7565e8);
+    transition: height 0.4s ease;
+}
+
+.chart-column strong {
+    font-size: 12px;
+    color: var(--text-color, #222);
+}
+
+.chart-column span {
+    font-size: 11px;
+    color: var(--text-secondary, #888);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .analytics-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .calendar-container,
+    .selected-date-section,
+    .analytics-panel {
+        padding: 12px;
+    }
+
+    .calendar-weekdays,
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .calendar-day {
+        min-height: 58px;
+        padding: 6px 2px;
+        border-radius: 8px;
+    }
+
+    .calendar-weekdays div {
+        font-size: 11px;
+    }
+
+    .calendar-day-number {
+        font-size: 12px;
+    }
+
+    .calendar-task-count {
+        font-size: 9px;
+    }
+
+    .analytics-cards {
+        gap: 9px;
+    }
+
+    .analytics-card {
+        padding: 14px;
+    }
+
+    .analytics-card h2 {
+        font-size: 22px;
+    }
+
+    .analytics-card i {
+        font-size: 17px;
+        right: 12px;
+        top: 14px;
+    }
+
+    .weekly-chart {
+        gap: 5px;
+    }
+}
+
