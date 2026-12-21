@@ -252,71 +252,6 @@
 
                 <div class="task-list" id="taskList">
 
-                    <!-- TASK 1 -->
-                    <div class="task-card">
-
-                        <div class="task-check">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
-
-                        <div class="task-content">
-                            <h3>Complete Java DSA practice</h3>
-                            <p>Practice important array and string problems.</p>
-                        </div>
-
-                        <span class="priority high">High</span>
-
-                        <span class="task-time">
-                            <i class="fa-regular fa-clock"></i>
-                            10:00 AM
-                        </span>
-
-                    </div>
-
-
-                    <!-- TASK 2 -->
-                    <div class="task-card">
-
-                        <div class="task-check">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
-
-                        <div class="task-content">
-                            <h3>Learn CSS animations</h3>
-                            <p>Explore transitions and keyframe animations.</p>
-                        </div>
-
-                        <span class="priority medium">Medium</span>
-
-                        <span class="task-time">
-                            <i class="fa-regular fa-clock"></i>
-                            02:00 PM
-                        </span>
-
-                    </div>
-
-
-                    <!-- TASK 3 -->
-                    <div class="task-card completed">
-
-                        <div class="task-check checked">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
-
-                        <div class="task-content">
-                            <h3>Read JavaScript documentation</h3>
-                            <p>Revise DOM manipulation concepts.</p>
-                        </div>
-
-                        <span class="priority low">Low</span>
-
-                        <span class="task-time">
-                            <i class="fa-solid fa-check-circle"></i>
-                            Done
-                        </span>
-
-                    </div>
-
                 </div>
 
             </div>
@@ -333,6 +268,89 @@
 
     </main>
 
+    <div class="modal-overlay" id="taskModal">
+
+            <div class="task-modal">
+
+                <div class="modal-header">
+                    <div>
+                        <p class="welcome-label">
+                            KEEP YOURSELF ORGANIZED
+                        </p>
+
+                        <h2 id="modalTitle">Create New Task</h2>
+                    </div>
+
+                    <button class="modal-close" id="closeModal">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <form id="taskForm">
+
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title *</label>
+
+                        <input
+                            type="text"
+                            id="taskTitle"
+                            placeholder="What do you need to do?"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDescription">Description</label>
+
+                        <textarea
+                            id="taskDescription"
+                            placeholder="Add task details..."
+                            rows="3"
+                            maxlength="500"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="taskPriority">Priority</label>
+
+                            <select id="taskPriority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDueDate">Due Date</label>
+
+                            <input type="date" id="taskDueDate">
+                        </div>
+
+                    </div>
+
+                    <div class="modal-actions">
+
+                        <button type="button" class="cancel-btn"
+                                id="cancelModal">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="save-task-btn"
+                                id="saveTaskBtn">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Task
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
 </div>
 
 <script src="js/script.js"></script>
