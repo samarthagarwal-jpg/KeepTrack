@@ -1,595 +1,278 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>KeepTrack - Task Manager</title>
-
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- Google Fonts -->
+    <title>KeepTrack | Task Manager</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-
 <div class="app-container">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="KeepTrack home">
+            <span class="brand-icon"><i class="fa-solid fa-check-double"></i></span>
+            <span>KeepTrack</span>
+        </a>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <div class="logo">
-            <div class="logo-icon">
-                <i class="fa-solid fa-check-double"></i>
-            </div>
-            <h2>KeepTrack</h2>
-        </div>
-
-        <div class="menu-section">
-            <p class="menu-heading">MENU</p>
-
-            <nav class="sidebar-menu">
-                <a href="#" class="menu-link active">
-                    <i class="fa-solid fa-border-all"></i>
-                    <span>Dashboard</span>
-                </a>
-
-                <a href="#tasks" class="menu-link">
-                    <i class="fa-solid fa-list-check"></i>
-                    <span>My Tasks</span>
-                </a>
-
-                <a href="#today" class="menu-link">
-                    <i class="fa-regular fa-calendar"></i>
-                    <span>Today</span>
-                </a>
-
-                <a href="#upcoming" class="menu-link">
-                    <i class="fa-regular fa-clock"></i>
-                    <span>Upcoming</span>
-                </a>
-
-                <a href="#completed" class="menu-link">
-                    <i class="fa-solid fa-circle-check"></i>
-                    <span>Completed</span>
-                </a>
-            </nav>
-        </div>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="side-nav">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <i class="fa-solid fa-house"></i><span>Dashboard</span>
+            </a>
+            <a href="#tasksSection" class="nav-link" data-section="tasksSection">
+                <i class="fa-solid fa-list-check"></i><span>My Tasks</span>
+            </a>
+            <a href="#calendarSection" class="nav-link" data-section="calendarSection">
+                <i class="fa-regular fa-calendar"></i><span>Calendar</span>
+            </a>
+            <a href="#analyticsSection" class="nav-link" data-section="analyticsSection">
+                <i class="fa-solid fa-chart-pie"></i><span>Analytics</span>
+            </a>
+        </nav>
 
         <div class="sidebar-bottom">
-
-            <div class="theme-card">
-                <div class="theme-info">
-                    <i class="fa-solid fa-moon" id="themeIcon"></i>
-                    <span id="themeText">Dark Mode</span>
-                </div>
-
-                <button class="theme-toggle" id="themeToggle"
-                        aria-label="Toggle theme">
-                    <span></span>
-                </button>
+            <div class="sidebar-tip">
+                <i class="fa-solid fa-lightbulb"></i>
+                <strong>Small steps matter.</strong>
+                <p>Stay consistent and make progress every day.</p>
             </div>
-
-            <div class="profile">
-                <div class="profile-avatar">K</div>
-
-                <div class="profile-info">
-                    <h4>KeepTrack User</h4>
-                    <p>Personal Workspace</p>
-                </div>
-
-                <i class="fa-solid fa-ellipsis"></i>
-            </div>
-
+            <button class="theme-toggle" id="themeToggle" type="button">
+                <i class="fa-regular fa-moon" id="themeIcon"></i>
+                <span id="themeText">Dark mode</span>
+            </button>
         </div>
-
     </aside>
 
-
-    <!-- MAIN CONTENT -->
     <main class="main-content">
-
-        <!-- TOP NAVBAR -->
         <header class="topbar">
-
-            <div class="breadcrumb">
-                <span>Workspace</span>
-                <i class="fa-solid fa-chevron-right"></i>
-                <strong>Dashboard</strong>
-            </div>
-
-            <div class="topbar-right">
-
-                <div class="date-display">
-                    <i class="fa-regular fa-calendar"></i>
-                    <span id="currentDate"></span>
+            <div class="topbar-title">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+                <div>
+                    <p class="eyebrow" id="currentDate">YOUR WORKSPACE</p>
+                    <h1>Good to see you!</h1>
                 </div>
-
-                <button class="icon-button" aria-label="Notifications">
-                    <i class="fa-regular fa-bell"></i>
-                    <span class="notification-dot"></span>
-                </button>
-
-                <div class="top-avatar">K</div>
-
             </div>
-
+            <div class="topbar-actions">
+                <button class="notification-btn" id="enableNotifications" type="button" title="Enable browser notifications">
+                    <i class="fa-regular fa-bell"></i><span>Enable reminders</span>
+                </button>
+                <button class="primary-btn" id="openTaskModal" type="button">
+                    <i class="fa-solid fa-plus"></i><span> Add Task</span>
+                </button>
+            </div>
         </header>
 
-
-        <!-- DASHBOARD -->
-        <section class="dashboard">
-
-            <!-- WELCOME -->
-            <div class="welcome-section">
-
+        <section id="dashboard" class="dashboard-section">
+            <div class="welcome-panel">
                 <div>
-                    <p class="welcome-label">YOUR PRODUCTIVITY SPACE</p>
-
-                    <h1>Good day, <span>Let's get things done.</span></h1>
-
-                    <p class="welcome-description">
-                        Organize your day, focus on your goals
-                        and make every moment count.
-                    </p>
+                    <span class="welcome-kicker">YOUR DAILY OVERVIEW</span>
+                    <h2>Make today count.</h2>
+                    <p>Plan your work, focus on what matters, and keep moving forward.</p>
                 </div>
-
-                <button class="add-task-btn" id="addTaskBtn">
-                    <i class="fa-solid fa-plus"></i>
-                    Add New Task
-                </button>
-
+                <div class="welcome-art"><i class="fa-solid fa-rocket"></i></div>
             </div>
 
-
-            <!-- STATISTICS -->
             <div class="stats-grid">
-
-                <div class="stat-card">
-                    <div class="stat-top">
-                        <div class="stat-icon purple">
-                            <i class="fa-solid fa-list-check"></i>
-                        </div>
-                        <span class="stat-label">TOTAL TASKS</span>
-                    </div>
-
-                    <h2 id="totalTasks">12</h2>
-                    <p>Tasks in your workspace</p>
-                </div>
-
-
-                <div class="stat-card">
-                    <div class="stat-top">
-                        <div class="stat-icon blue">
-                            <i class="fa-solid fa-spinner"></i>
-                        </div>
-                        <span class="stat-label">IN PROGRESS</span>
-                    </div>
-
-                    <h2 id="pendingTasks">07</h2>
-                    <p>Tasks waiting for completion</p>
-                </div>
-
-
-                <div class="stat-card">
-                    <div class="stat-top">
-                        <div class="stat-icon green">
-                            <i class="fa-solid fa-circle-check"></i>
-                        </div>
-                        <span class="stat-label">COMPLETED</span>
-                    </div>
-
-                    <h2 id="completedTasks">05</h2>
-                    <p>Successfully completed tasks</p>
-                </div>
-
-
-                <div class="stat-card">
-                    <div class="stat-top">
-                        <div class="stat-icon orange">
-                            <i class="fa-solid fa-chart-line"></i>
-                        </div>
-                        <span class="stat-label">YOUR PROGRESS</span>
-                    </div>
-
-                    <h2 id="progressPercent">42%</h2>
-                    <p>Overall task completion</p>
-                </div>
-
+                <article class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-layer-group"></i></div>
+                    <span>Total tasks</span><strong id="totalTasks">0</strong>
+                    <small>All your tasks</small>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon orange"><i class="fa-regular fa-clock"></i></div>
+                    <span>Pending</span><strong id="pendingTasks">0</strong>
+                    <small>Still to do</small>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                    <span>Completed</span><strong id="completedTasks">0</strong>
+                    <small>Great progress</small>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon blue"><i class="fa-solid fa-chart-line"></i></div>
+                    <span>Progress</span><strong id="progressPercent">0%</strong>
+                    <small>Completion rate</small>
+                </article>
             </div>
 
-
-            <!-- PROGRESS SECTION -->
-            <div class="progress-card">
-
-                <div class="section-heading">
-                    <div>
-                        <h2>Daily Progress</h2>
-                        <p>Keep moving towards your goals.</p>
-                    </div>
-
-                    <span class="progress-badge">Today</span>
+            <article class="progress-panel">
+                <div class="panel-heading">
+                    <div><h3>Your progress</h3><p>Keep going, one task at a time.</p></div>
+                    <strong id="progressLabel">0%</strong>
                 </div>
-
-                <div class="progress-details">
-                    <span>Tasks completed</span>
-                    <strong id="progressText">5 of 12 tasks</strong>
-                </div>
-
-                <div class="progress-track">
-                    <div class="progress-fill" id="progressBar"
-                         style="width: 42%"></div>
-                </div>
-
-            </div>
-
-
-            <!-- TASK SECTION -->
-            <div class="tasks-section" id="tasks">
-
-                <div class="section-heading">
-
-                    <div>
-                        <h2>Today's Tasks</h2>
-                        <p>Stay focused and get things done.</p>
-                    </div>
-
-                    <button class="view-all-btn">
-                        View All <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-
-                </div>
-
-
-                <!-- Search and Filter Section -->
-<section class="filter-section">
-
-    <div class="search-box">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input
-            type="text"
-            id="taskSearch"
-            placeholder="Search your tasks..."
-        >
-    </div>
-
-    <div class="filter-controls">
-
-        <select id="statusFilter">
-            <option value="all">All Tasks</option>
-            <option value="pending">Pending</option>
-            <option value="completed">Completed</option>
-        </select>
-
-        <select id="priorityFilter">
-            <option value="all">All Priorities</option>
-            <option value="high">High Priority</option>
-            <option value="medium">Medium Priority</option>
-            <option value="low">Low Priority</option>
-        </select>
-
-        <select id="sortTasks">
-            <option value="default">Default Order</option>
-            <option value="earliest">Earliest Due Date</option>
-            <option value="latest">Latest Due Date</option>
-        </select>
-
-    </div>
-
-    <!-- Quick Filter Tabs -->
-    <div class="filter-tabs">
-
-        <button class="filter-tab active" data-filter="all">
-            All
-        </button>
-
-        <button class="filter-tab" data-filter="pending">
-            Pending
-        </button>
-
-        <button class="filter-tab" data-filter="completed">
-            Completed
-        </button>
-
-        <button class="filter-tab" data-filter="high">
-            High Priority
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- Upcoming Deadlines -->
-<section class="upcoming-section">
-
-    <div class="section-heading">
-        <div>
-            <h3>Upcoming Deadlines</h3>
-            <p>Tasks due within the next 7 days</p>
-        </div>
-    </div>
-
-    <div id="upcomingTasks" class="upcoming-list"></div>
-
-</section>
-
-
-<!-- All Tasks -->
-<div class="section-heading">
-    <h3 id="taskSectionTitle">All Tasks</h3>
-    <span id="taskCount">0 tasks</span>
-</div>
-
-<div class="task-list" id="taskList">
-
-    <!-- JavaScript will dynamically create task cards here -->
-
-</div>
-
-<!-- PHASE 4: CALENDAR -->
-
-<section class="phase4-section" id="calendarSection">
-
-    <div class="phase4-heading">
-        <div>
-            <h2>Task Calendar</h2>
-            <p>Manage your schedule month by month.</p>
-        </div>
-    </div>
-
-    <div class="calendar-container">
-
-        <div class="calendar-header">
-
-            <button id="prevMonth" class="calendar-nav">
-                <i class="fa-solid fa-chevron-left"></i>
-            </button>
-
-            <h3 id="calendarMonth">December 2026</h3>
-
-            <button id="nextMonth" class="calendar-nav">
-                <i class="fa-solid fa-chevron-right"></i>
-            </button>
-
-        </div>
-
-        <div class="calendar-weekdays">
-            <div>Mon</div>
-            <div>Tue</div>
-            <div>Wed</div>
-            <div>Thu</div>
-            <div>Fri</div>
-            <div>Sat</div>
-            <div>Sun</div>
-        </div>
-
-        <div class="calendar-grid" id="calendarGrid">
-            <!-- JavaScript generates calendar dates here -->
-        </div>
-
-    </div>
-
-    <div class="selected-date-section">
-
-        <h3 id="selectedDateTitle">Tasks for selected date</h3>
-
-        <div id="selectedDateTasks" class="selected-date-tasks">
-            <!-- Selected date tasks appear here -->
-        </div>
-
-    </div>
-
-</section>
-
-<!-- PHASE 4: PRODUCTIVITY ANALYTICS -->
-
-<section class="phase4-section" id="analyticsSection">
-
-    <div class="phase4-heading">
-        <div>
-            <h2>Productivity Analytics</h2>
-            <p>Understand your productivity and progress.</p>
-        </div>
-    </div>
-
-    <!-- Statistics Cards -->
-
-    <div class="analytics-cards">
-
-        <div class="analytics-card">
-            <span>Total Tasks</span>
-            <h2 id="analyticsTotal">0</h2>
-            <i class="fa-solid fa-list-check"></i>
-        </div>
-
-        <div class="analytics-card">
-            <span>Completed</span>
-            <h2 id="analyticsCompleted">0</h2>
-            <i class="fa-solid fa-circle-check"></i>
-        </div>
-
-        <div class="analytics-card">
-            <span>Pending</span>
-            <h2 id="analyticsPending">0</h2>
-            <i class="fa-solid fa-clock"></i>
-        </div>
-
-        <div class="analytics-card">
-            <span>Completion Rate</span>
-            <h2 id="analyticsRate">0%</h2>
-            <i class="fa-solid fa-chart-line"></i>
-        </div>
-
-    </div>
-
-
-    <!-- Overall Progress -->
-
-    <div class="analytics-panel">
-
-        <h3>Overall Progress</h3>
-
-        <div class="analytics-progress-track">
-            <div id="analyticsProgressBar"></div>
-        </div>
-
-        <p id="analyticsProgressText">0% completed</p>
-
-    </div>
-
-
-    <!-- Priority Distribution -->
-
-    <div class="analytics-panel">
-
-        <h3>Priority Distribution</h3>
-
-        <div class="priority-stat">
-            <span>High Priority</span>
-            <strong id="highPriorityCount">0</strong>
-        </div>
-
-        <div class="priority-stat">
-            <span>Medium Priority</span>
-            <strong id="mediumPriorityCount">0</strong>
-        </div>
-
-        <div class="priority-stat">
-            <span>Low Priority</span>
-            <strong id="lowPriorityCount">0</strong>
-        </div>
-
-    </div>
-
-
-    <!-- Weekly Activity -->
-
-    <div class="analytics-panel">
-
-        <h3>Weekly Productivity</h3>
-
-        <p>Tasks completed during the last 7 days</p>
-
-        <div id="weeklyChart" class="weekly-chart">
-            <!-- JavaScript generates chart bars here -->
-        </div>
-
-    </div>
-
-</section>
-                
-
-            </div>
-
-
-            <!-- FOOTER -->
-            <footer class="footer">
-                <p>Made with <i class="fa-solid fa-heart"></i>
-                   by KeepTrack</p>
-                <span>Stay focused. Stay productive.</span>
-            </footer>
-
+                <div class="progress-track"><div id="progressBar"></div></div>
+            </article>
         </section>
 
-    </main>
-
-
-    <div class="modal-overlay" id="taskModal">
-
-            <div class="task-modal">
-
-                <div class="modal-header">
-                    <div>
-                        <p class="welcome-label">
-                            KEEP YOURSELF ORGANIZED
-                        </p>
-
-                        <h2 id="modalTitle">Create New Task</h2>
-                    </div>
-
-                    <button class="modal-close" id="closeModal">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-
-                <form id="taskForm">
-
-                    <div class="form-group">
-                        <label for="taskTitle">Task Title *</label>
-
-                        <input
-                            type="text"
-                            id="taskTitle"
-                            placeholder="What do you need to do?"
-                            maxlength="100"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="taskDescription">Description</label>
-
-                        <textarea
-                            id="taskDescription"
-                            placeholder="Add task details..."
-                            rows="3"
-                            maxlength="500"
-                        ></textarea>
-                    </div>
-
-                    <div class="form-row">
-
-                        <div class="form-group">
-                            <label for="taskPriority">Priority</label>
-
-                            <select id="taskPriority">
-                                <option value="low">Low</option>
-                                <option value="medium" selected>Medium</option>
-                                <option value="high">High</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="taskDueDate">Due Date</label>
-
-                            <input type="date" id="taskDueDate">
-                        </div>
-
-                    </div>
-
-                    <div class="modal-actions">
-
-                        <button type="button" class="cancel-btn"
-                                id="cancelModal">
-                            Cancel
-                        </button>
-
-                        <button type="submit" class="save-task-btn"
-                                id="saveTaskBtn">
-                            <i class="fa-solid fa-plus"></i>
-                            Add Task
-                        </button>
-
-                    </div>
-
-                </form>
-
+        <section id="tasksSection" class="content-section">
+            <div class="section-heading">
+                <div><span class="eyebrow">STAY ORGANIZED</span><h2>My Tasks</h2></div>
+                <button class="secondary-btn" id="clearCompleted" type="button">Clear completed</button>
             </div>
 
-        </div>
+            <section class="filter-section">
+                <label class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="taskSearch" placeholder="Search by title or description..." aria-label="Search tasks">
+                </label>
+                <div class="filter-controls">
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="all">All statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <select id="priorityFilter" aria-label="Filter by priority">
+                        <option value="all">All priorities</option>
+                        <option value="high">High priority</option>
+                        <option value="medium">Medium priority</option>
+                        <option value="low">Low priority</option>
+                    </select>
+                    <select id="sortTasks" aria-label="Sort tasks">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="earliest">Earliest due date</option>
+                        <option value="latest">Latest due date</option>
+                    </select>
+                </div>
+                <div class="filter-tabs" aria-label="Quick task filters">
+                    <button class="filter-tab active" type="button" data-filter="all">All</button>
+                    <button class="filter-tab" type="button" data-filter="pending">Pending</button>
+                    <button class="filter-tab" type="button" data-filter="completed">Completed</button>
+                    <button class="filter-tab" type="button" data-filter="high">High priority</button>
+                </div>
+            </section>
+
+            <section class="upcoming-section">
+                <div class="panel-heading">
+                    <div><h3>Upcoming deadlines</h3><p>Pending tasks due in the next seven days</p></div>
+                    <i class="fa-regular fa-calendar-check accent-icon"></i>
+                </div>
+                <div id="upcomingTasks" class="upcoming-list"></div>
+            </section>
+
+            <section class="reminder-panel">
+                <div class="panel-heading">
+                    <div><h3><i class="fa-regular fa-bell"></i> Reminders</h3><p>Upcoming alerts for tasks you've scheduled.</p></div>
+                    <span id="notificationStatus" class="notification-status">Notifications not enabled</span>
+                </div>
+                <div id="reminderList" class="reminder-list"></div>
+            </section>
+
+            <div class="task-list-heading">
+                <h3 id="taskSectionTitle">All tasks</h3>
+                <span id="taskCount">0 tasks</span>
+            </div>
+            <div class="task-list" id="taskList" aria-live="polite"></div>
+        </section>
+
+        <section id="calendarSection" class="content-section phase4-section">
+            <div class="section-heading">
+                <div><span class="eyebrow">PLAN AHEAD</span><h2>Task Calendar</h2><p>See your scheduled tasks month by month.</p></div>
+            </div>
+            <div class="calendar-layout">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button id="prevMonth" class="icon-btn" type="button" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                        <h3 id="calendarMonth">Month Year</h3>
+                        <button id="nextMonth" class="icon-btn" type="button" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                    <div class="calendar-legend"><span><i></i> Has tasks</span><span><b></b> Today</span></div>
+                </div>
+                <aside class="selected-date-section">
+                    <span class="eyebrow">SCHEDULE</span>
+                    <h3 id="selectedDateTitle">Tasks for today</h3>
+                    <div id="selectedDateTasks" class="selected-date-tasks"></div>
+                </aside>
+            </div>
+        </section>
+
+        <section id="analyticsSection" class="content-section phase4-section">
+            <div class="section-heading">
+                <div><span class="eyebrow">MEASURE YOUR PROGRESS</span><h2>Productivity Analytics</h2><p>A snapshot of your task activity.</p></div>
+            </div>
+            <div class="analytics-cards">
+                <article class="analytics-card"><span>Total tasks</span><strong id="analyticsTotal">0</strong><i class="fa-solid fa-list-check"></i></article>
+                <article class="analytics-card"><span>Completed</span><strong id="analyticsCompleted">0</strong><i class="fa-solid fa-circle-check"></i></article>
+                <article class="analytics-card"><span>Pending</span><strong id="analyticsPending">0</strong><i class="fa-solid fa-hourglass-half"></i></article>
+                <article class="analytics-card"><span>Completion rate</span><strong id="analyticsRate">0%</strong><i class="fa-solid fa-chart-line"></i></article>
+            </div>
+            <div class="analytics-grid">
+                <article class="analytics-panel">
+                    <h3>Overall progress</h3>
+                    <p id="analyticsProgressText">0% of your tasks completed</p>
+                    <div class="analytics-progress-track"><div id="analyticsProgressBar"></div></div>
+                </article>
+                <article class="analytics-panel">
+                    <h3>Priority distribution</h3>
+                    <div class="priority-stat"><span><i class="priority-dot high"></i> High priority</span><strong id="highPriorityCount">0</strong></div>
+                    <div class="priority-stat"><span><i class="priority-dot medium"></i> Medium priority</span><strong id="mediumPriorityCount">0</strong></div>
+                    <div class="priority-stat"><span><i class="priority-dot low"></i> Low priority</span><strong id="lowPriorityCount">0</strong></div>
+                </article>
+                <article class="analytics-panel weekly-panel">
+                    <h3>Weekly productivity</h3>
+                    <p>Tasks completed during the last seven days</p>
+                    <div id="weeklyChart" class="weekly-chart"></div>
+                </article>
+            </div>
+        </section>
+
+        <footer class="footer">Made by Samarth <a href="https://github.com/samarthagarwal-jpg">https://github.com/samarthagarwal-jpg</a> · KeepTrack</footer>
+    </main>
 </div>
 
-<script src="js/script.js"></script>
+<!-- ADD / EDIT TASK MODAL -->
+<div class="modal-overlay" id="taskModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+            <div><span class="eyebrow">TASK DETAILS</span><h2 id="modalTitle">Create a task</h2></div>
+            <button class="icon-btn close-modal" id="closeModal" type="button" aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="taskForm">
+            <label for="taskTitle">Task title <span>*</span></label>
+            <input type="text" id="taskTitle" maxlength="100" placeholder="e.g. Complete Java assignment" required>
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" rows="3" maxlength="500" placeholder="Add a few details..."></textarea>
+            <div class="form-row">
+                <div><label for="taskPriority">Priority</label>
+                    <select id="taskPriority">
+                        <option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option>
+                    </select>
+                </div>
+                <div><label for="taskDueDate">Due date</label><input type="date" id="taskDueDate"></div>
+            </div>
+            <div class="form-row">
+                <div><label for="taskDueTime">Due time (optional)</label><input type="time" id="taskDueTime"></div>
+                <div><label for="taskReminder">Remind me at (optional)</label><input type="datetime-local" id="taskReminder"></div>
+            </div>
+            <div class="form-row">
+                <div class="repeat-field"><label for="taskRepeat">Repeat task</label>
+                    <select id="taskRepeat">
+                        <option value="none">Does not repeat</option>
+                        <option value="daily">Every day</option>
+                        <option value="weekly">Every week</option>
+                        <option value="monthly">Every month</option>
+                    </select>
+                </div>
+                <div class="repeat-note">A new pending copy is created when you complete a recurring task.</div>
+            </div>
+            <p class="form-help">Browser notifications work while KeepTrack is open. Allow notifications when your browser asks.</p>
+            <div class="modal-actions">
+                <button class="secondary-btn" id="cancelModal" type="button">Cancel</button>
+                <button class="primary-btn" id="saveTaskBtn" type="submit">Save task</button>
+            </div>
+        </form>
+    </div>
+</div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/script.js"></script>
 </body>
 </html>
