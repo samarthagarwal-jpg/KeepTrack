@@ -250,9 +250,92 @@
                 </div>
 
 
-                <div class="task-list" id="taskList">
+                <!-- Search and Filter Section -->
+<section class="filter-section">
 
-                </div>
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+            type="text"
+            id="taskSearch"
+            placeholder="Search your tasks..."
+        >
+    </div>
+
+    <div class="filter-controls">
+
+        <select id="statusFilter">
+            <option value="all">All Tasks</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+        </select>
+
+        <select id="priorityFilter">
+            <option value="all">All Priorities</option>
+            <option value="high">High Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="low">Low Priority</option>
+        </select>
+
+        <select id="sortTasks">
+            <option value="default">Default Order</option>
+            <option value="earliest">Earliest Due Date</option>
+            <option value="latest">Latest Due Date</option>
+        </select>
+
+    </div>
+
+    <!-- Quick Filter Tabs -->
+    <div class="filter-tabs">
+
+        <button class="filter-tab active" data-filter="all">
+            All
+        </button>
+
+        <button class="filter-tab" data-filter="pending">
+            Pending
+        </button>
+
+        <button class="filter-tab" data-filter="completed">
+            Completed
+        </button>
+
+        <button class="filter-tab" data-filter="high">
+            High Priority
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- Upcoming Deadlines -->
+<section class="upcoming-section">
+
+    <div class="section-heading">
+        <div>
+            <h3>Upcoming Deadlines</h3>
+            <p>Tasks due within the next 7 days</p>
+        </div>
+    </div>
+
+    <div id="upcomingTasks" class="upcoming-list"></div>
+
+</section>
+
+
+<!-- All Tasks -->
+<div class="section-heading">
+    <h3 id="taskSectionTitle">All Tasks</h3>
+    <span id="taskCount">0 tasks</span>
+</div>
+
+<div class="task-list" id="taskList">
+
+    <!-- JavaScript will dynamically create task cards here -->
+
+</div>
+                
 
             </div>
 
@@ -267,7 +350,7 @@
         </section>
 
     </main>
-    
+
 
     <div class="modal-overlay" id="taskModal">
 
