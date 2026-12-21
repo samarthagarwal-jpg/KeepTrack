@@ -1207,3 +1207,240 @@ body.dark .theme-toggle span {
         text-align: center;
     }
 }
+
+
+/* =================================
+   PHASE 3: SEARCH AND FILTERS
+================================= */
+
+.filter-section {
+    margin: 25px 0;
+    animation: fadeUp 0.5s ease;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    border-radius: 14px;
+    background: var(--card-bg, rgba(255,255,255,0.7));
+    border: 1px solid var(--border-color, rgba(0,0,0,0.08));
+    margin-bottom: 15px;
+}
+
+.search-box i {
+    color: var(--text-secondary, #888);
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-color, #222);
+    font-size: 15px;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-controls select {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color, #ddd);
+    background: var(--card-bg, white);
+    color: var(--text-color, #222);
+    outline: none;
+    cursor: pointer;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.filter-tab {
+    padding: 9px 18px;
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 25px;
+    background: transparent;
+    color: var(--text-color, #222);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.filter-tab:hover {
+    transform: translateY(-2px);
+}
+
+.filter-tab.active {
+    background: linear-gradient(135deg, #7565e8, #9b6bf2);
+    color: white;
+    border-color: transparent;
+}
+
+/* =================================
+   UPCOMING DEADLINES
+================================= */
+
+.upcoming-section {
+    margin: 30px 0;
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--card-bg, rgba(255,255,255,0.7));
+    border: 1px solid var(--border-color, rgba(0,0,0,0.08));
+}
+
+.upcoming-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.upcoming-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--upcoming-bg, rgba(120,100,230,0.08));
+    border-left: 4px solid #8067e8;
+    animation: fadeUp 0.3s ease;
+}
+
+.upcoming-item strong {
+    color: var(--text-color, #222);
+    overflow-wrap: anywhere;
+}
+
+.upcoming-date {
+    color: var(--text-secondary, #888);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.no-upcoming {
+    color: var(--text-secondary, #888);
+    text-align: center;
+    padding: 18px;
+}
+
+/* =================================
+   TASK CARD ENHANCEMENTS
+================================= */
+
+.task-card {
+    animation: fadeUp 0.35s ease;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+}
+
+.task-card.overdue {
+    border-left: 4px solid #ef5350;
+}
+
+.task-card.completed {
+    opacity: 0.7;
+}
+
+.overdue-label {
+    color: #ef5350;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.task-due-date {
+    color: var(--text-secondary, #888);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--text-secondary, #888);
+    animation: fadeUp 0.3s ease;
+}
+
+.empty-state i {
+    font-size: 35px;
+    margin-bottom: 12px;
+    color: #8c79ed;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 22px 0 15px;
+}
+
+.section-heading h3 {
+    margin: 0;
+    color: var(--text-color, #222);
+}
+
+#taskCount {
+    color: var(--text-secondary, #888);
+    font-size: 13px;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 650px) {
+
+    .filter-controls {
+        flex-direction: column;
+    }
+
+    .filter-controls select {
+        width: 100%;
+    }
+
+    .filter-tabs {
+        gap: 7px;
+    }
+
+    .filter-tab {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .upcoming-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
